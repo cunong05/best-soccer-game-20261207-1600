@@ -1,3 +1,10 @@
+// Pocket Cup Soccer — entry for the make.fun bounty "Make the best soccer game"
+// (slug best-soccer-game-20261207-1600, $100 USDC).
+// A complete, playable pocket soccer game: flick-to-shoot physics on a tabletop pitch,
+// a goalkeeper AI that dives to save, five rounds per match, score tracking and a cup
+// presentation at the end. The game itself lives in game/ (plain static files a desktop
+// browser loads offline); this program hands it in by copying game/ and screenshots/ to
+// /output and writing /output/dossier.json via the vendored make.fun library.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -50,6 +57,9 @@ try {
   console.error(refusalReport(out, 'game', caps, err));
   process.exitCode = 1;
 }
+
+const entryName = 'Pocket Cup Soccer';
+if (process.exitCode !== 1) console.log(`${entryName}: dossier written to ${join(out, 'dossier.json')}`);
 
 // ---- dossier refusals: this block is the same in every make.fun game and app kit's main.ts ----
 
